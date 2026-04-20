@@ -1,0 +1,23 @@
+version: "3.9"
+
+# Dev override — mounts source code for hot reload
+# Usage: docker compose -f infra/docker-compose.yml -f infra/docker-compose.dev.yml up
+
+services:
+  redis:
+    ports:
+      - "6379:6379"
+    command: redis-server --loglevel verbose
+
+  prometheus:
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--web.enable-lifecycle"
+      - "--log.level=debug"
+
+  grafana:
+    environment:
+      - GF_LOG_LEVEL=debug
+      - GF_SECURITY_ADMIN_PASSWORD=admin

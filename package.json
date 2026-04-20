@@ -1,0 +1,27 @@
+{
+  "name": "elevenlabs-barge-in-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Production-grade barge-in engine for ElevenLabs streaming TTS",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "test": "turbo test",
+    "test:integration": "turbo test:integration",
+    "test:e2e": "turbo test:e2e",
+    "lint": "turbo lint",
+    "check-env": "node scripts/check-env.js",
+    "setup": "node scripts/download-vad-model.sh && node scripts/check-env.js"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3"
+  },
+  "packageManager": "npm@10.0.0",
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

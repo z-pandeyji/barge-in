@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment — NEVER commit real keys
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Build outputs
+dist/
+build/
+coverage/
+.turbo/
+
+# VAD model — large binary, download via script
+packages/audio-gateway/models/silero_vad.onnx
+
+# Logs
+*.log
+logs/
+pino.log
+activity.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Test artifacts
+junit.xml
+test-results/
+packages/audio-gateway/tests/fixtures/
+
+# Internal — planning docs and AI session artifacts
+docs/superpowers/
+.redis/
+
+# Lockfiles — contributors use their own package manager
+package-lock.json
+yarn.lock

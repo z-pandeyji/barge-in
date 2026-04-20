@@ -1,0 +1,67 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────
+# elevenlabs-barge-in-engine infrastructure
+#
+# Start everything:    docker compose -f infra/docker-compose.yml up -d
+# Start Redis only:    docker compose -f infra/docker-compose.yml up -d redis
+# Stop + clean:        docker compose -f infra/docker-compose.yml down -v
+# ─────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── Redis (interrupt event pub/sub + transcript store) ──────────
+  redis:
+    image: redis:7-alpine
+    container_name: barge-in-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --save 20 1 --loglevel warning
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  # ── Prometheus (metrics scraping) ───────────────────────────────
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: barge-in-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.enable-lifecycle"
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  # ── Grafana (dashboards) ─────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:11.2.2
+    container_name: barge-in-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  prometheus_data:
+  grafana_data:

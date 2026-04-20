@@ -1,0 +1,33 @@
+{
+  "name": "@barge-in/audio-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dual WebSocket audio streams, Silero VAD, ring buffer, interrupt emitter",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "echo 'No build step for audio-gateway'",
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --testPathPattern='tests/(?!integration|e2e)' --testPathIgnorePatterns='vad\\.test\\.js'",
+    "test:vad": "node tests/vad.spec.js",
+    "test:integration": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --testPathPattern='tests/integration'",
+    "lint": "eslint src tests"
+  },
+  "dependencies": {
+    "@deepgram/sdk": "^3.9.0",
+    "@fastify/cors": "^8.5.0",
+    "@fastify/websocket": "^10.0.1",
+    "dotenv": "^16.4.5",
+    "fastify": "^4.28.1",
+    "ioredis": "^5.4.1",
+    "pino": "^9.5.0"
+  },
+  "optionalDependencies": {
+    "onnxruntime-node": "^1.20.1"
+  },
+  "devDependencies": {
+    "@jest/globals": "^29.7.0",
+    "jest": "^29.7.0"
+  }
+}
